@@ -15,6 +15,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // 날씨 지역 이벤트 리스너 설정
     setupWeatherRegions();
     
+    // 할 일 목록 이벤트 리스너 설정
+    setupTodo();
+    
     // 주기에 맞춰 데이터 자동 갱신 (10분마다)
     setInterval(() => {
         refreshData();
@@ -166,8 +169,8 @@ function updateWeatherUI(data) {
     if (weatherContainer) {
         weatherContainer.innerHTML = `
             <div class="weather-city">${data.city}</div>
-            <div class="weather-temp">${data.temp.toFixed(1)}°C</div>
-            <div class="weather-desc">${data.icon} ${data.description}</div>
+            <div class="weather-temp">${data.temp ? data.temp.toFixed(1) + '°C' : '--°C'}</div>
+            <div class="weather-desc">${data.icon || ''} ${data.description || '데이터 오류'}</div>
         `;
     }
 
@@ -224,4 +227,55 @@ function updateQuoteUI(data) {
         <p class="quote-text">"${data.text}"</p>
         <p class="quote-author">- ${data.author}</p>
     `;
+}
+
+/**
+ * 할 일 목록(To-Do) 관련 로직
+ */
+function setupTodo() {
+    const input = document.getElementById('todo-input');
+    const addBtn = document.getElementById('todo-add');
+    const container = document.getElementById('todo-container');
+    
+    if (!input || !addBtn || !container) return;
+
+    // LocalStorage에서 불러오기
+    let todos = JSON.parse(localStorage.getItem('dashboard-todos') || '[]');
+    
+    const render = () => {
+        container.innerHTML = todos.map((todo, index) => `
+            <div class="todo-item ${todo.completed ? 'completed' : ''}">
+                <div class="todo-check" onclick="toggleTodo(${index})">${todo.completed ? '✅' : '⭕'}</div>
+                <div class="todo-text">${todo.text}</div>
+                <div class="todo-delete" onclick="deleteTodo(${index})">🗑️</div>
+            </div>
+        `).join('');
+        localStorage.setItem('dashboard-todos', JSON.stringify(todos));
+    };
+
+    window.toggleTodo = (index) => {
+        todos[index].completed = !todos[index].completed;
+        render();
+    };
+
+    window.deleteTodo = (index) => {
+        todos = todos.filter((_, i) => i !== index);
+        render();
+    };
+
+    const add = () => {
+        const text = input.value.trim();
+        if (text) {
+            todos.push({ text, completed: false });
+            input.value = '';
+            render();
+        }
+    };
+
+    addBtn.addEventListener('click', add);
+    input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') add();
+    });
+
+    render();
 }

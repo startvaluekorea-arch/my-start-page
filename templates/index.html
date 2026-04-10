@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Personal Dashboard</title>
+    <meta name="description" content="나만의 프리미엄 개인 대시보드 - 날씨, 뉴스, 명언 그리고 생산성 도구">
+    <title>Premium Dashboard | Stay Productive</title>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/css/style.css">
@@ -112,6 +113,20 @@
                         <div class="shortcut-icon maps">M</div>
                         <span>Maps</span>
                     </a>
+                </div>
+            </div>
+
+            <!-- To-Do List Card -->
+            <div class="card todo-card">
+                <h2 class="card-title">
+                    <span class="icon">📝</span> 할 일 목록
+                </h2>
+                <div class="todo-input-group">
+                    <input type="text" id="todo-input" placeholder="새로운 할 일을 입력하세요..." autocomplete="off">
+                    <button id="todo-add">추가</button>
+                </div>
+                <div id="todo-container" class="todo-list">
+                    <!-- Todos will be injected here -->
                 </div>
             </div>
         </main>
