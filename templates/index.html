@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header: Greeting & Clock -->
+        <header class="header">
+            <div id="greeting" class="greeting">안녕하세요!</div>
+            <div id="clock" class="clock">00:00:00</div>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <form action="https://www.google.com/search" method="GET" class="search-form" target="_blank">
+                <input type="text" name="q" placeholder="Google 검색 또는 URL 입력" class="search-input" autocomplete="off">
+                <button type="submit" class="search-button">🔍</button>
+            </form>
+        </div>
+
+        <main class="main-content">
+            <!-- Weather Card -->
+            <div class="card weather-card">
+                <h2 class="card-title">
+                    <div class="title-with-btns">
+                        <span class="icon">☀️</span> 오늘의 날씨
+                        <div class="region-btns">
+                            <button class="region-btn active" data-region="청주">청주</button>
+                            <button class="region-btn" data-region="서울">서울</button>
+                            <button class="region-btn" data-region="광주">광주</button>
+                            <button class="region-btn" data-region="제주">제주</button>
+                        </div>
+                    </div>
+                </h2>
+                <div id="weather-container" class="weather-info">
+                    <div class="weather-city">불러오는 중...</div>
+                    <div class="weather-temp">--°C</div>
+                    <div class="weather-desc">데이터 요청 중</div>
+                </div>
+                
+                <!-- Weekly Forecast -->
+                <div class="forecast-section">
+                    <h3 class="section-subtitle">주간 예보</h3>
+                    <div id="forecast-container" class="forecast-list">
+                        <!-- Forecast items will be injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- News Card -->
+            <div class="card news-card">
+                <div class="news-header">
+                    <h2 class="card-title">
+                        <span class="icon">📰</span> 주요 뉴스
+                    </h2>
+                    <div class="news-tabs">
+                        <button class="tab-btn active" data-category="최신뉴스">최신</button>
+                        <button class="tab-btn" data-category="경제">경제</button>
+                        <button class="tab-btn" data-category="국제">국제</button>
+                        <button class="tab-btn" data-category="사회">사회</button>
+                    </div>
+                </div>
+                <div id="news-container" class="news-list">
+                    <!-- News items will be injected here -->
+                </div>
+            </div>
+
+            <!-- Quote Card -->
+            <div class="card quote-card">
+                <h2 class="card-title">
+                    <span class="icon">✨</span> 오늘의 명언
+                </h2>
+                <div id="quote-container" class="quote-info">
+                    <p class="quote-text">명언을 불러오는 중...</p>
+                    <p class="quote-author"></p>
+                </div>
+            </div>
+
+            <!-- Shortcuts Card -->
+            <div class="card shortcuts-card">
+                <h2 class="card-title">
+                    <span class="icon">🚀</span> 바로가기
+                </h2>
+                <div class="shortcuts-grid">
+                    <a href="https://www.naver.com" target="_blank" class="shortcut-item">
+                        <div class="shortcut-icon naver">N</div>
+                        <span>네이버</span>
+                    </a>
+                    <a href="https://www.youtube.com" target="_blank" class="shortcut-item">
+                        <div class="shortcut-icon youtube">Y</div>
+                        <span>유튜브</span>
+                    </a>
+                    <a href="https://mail.google.com" target="_blank" class="shortcut-item">
+                        <div class="shortcut-icon gmail">G</div>
+                        <span>Gmail</span>
+                    </a>
+                    <a href="https://github.com" target="_blank" class="shortcut-item">
+                        <div class="shortcut-icon github">H</div>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://chatgpt.com" target="_blank" class="shortcut-item">
+                        <div class="shortcut-icon ai">A</div>
+                        <span>ChatGPT</span>
+                    </a>
+                    <a href="https://www.google.com/maps" target="_blank" class="shortcut-item">
+                        <div class="shortcut-icon maps">M</div>
+                        <span>Maps</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
